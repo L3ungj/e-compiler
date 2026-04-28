@@ -1,8 +1,13 @@
-gee: lex.yy.c e.tab.c
-	gcc lex.yy.c e.tab.c -o gee
+all: ec ee
 
-e.tab.c e.tab.h: e.y
-	bison -d e.y
+ec: src/lex.yy.c src/e.tab.c src/ast.c src/main.c src/compiler.c src/compiler.h src/ast.h
+	gcc src/lex.yy.c src/e.tab.c src/ast.c src/main.c src/compiler.c -o ec
 
-lex.yy.c: e.l e.tab.h
-	flex e.l
+ee: src/runner.c
+	gcc src/runner.c -o ee
+
+src/e.tab.c src/e.tab.h: src/e.y src/ast.h
+	bison -d src/e.y
+
+src/lex.yy.c: src/e.l src/e.tab.h
+	flex src/e.l

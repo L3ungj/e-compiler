@@ -1,0 +1,18 @@
+var 2 = int 10 seq
+var 1 = var 2 seq
+arr 1 ( int 1 ) = int 1 seq
+whileNZ ( var 1 ) (
+    arr 1 ( var 2 - var 1 + int 2 ) = arr 1 ( var 2 - var 1 ) + arr 1 ( var 2 - var 1 + int 1 ) seq
+    var 1 = var 1 - int 1 
+) seq
+var 1 = var 2 seq
+whileNZ ( var 1 ) (
+    arr 2 ( var 2 - var 1 ) = arr 1 ( var 2 - var 1 ) + int 48 seq
+    var 1 = var 1 - int 1
+) seq
+var 1 = var 2 seq
+whileNZ ( var 1 ) (
+    print arr 2 ( var 2 - var 1 ) 10 seq
+    var 1 = var 1 - int 1
+) seq 
+halt
